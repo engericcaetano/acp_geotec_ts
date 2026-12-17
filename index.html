@@ -6,15 +6,16 @@
 <meta name="claude:search" content="Painel de controle de manutenção da frota agrícola da ACP Agro (Manutenção Geotecnologia). Acompanha equipamentos funcionando ou com pendência em GNSS, Solinftec e rádio, com problema, falta, número da OS, peças usadas e solicitadas. Visual verde escuro, parecido com um quadro de ordens de serviço.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light">
 <style>
-[hidden]{display:none!important}
 @font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(fonts/sans-400.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Sans";font-weight:500;font-display:swap;src:url(fonts/sans-500.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url(fonts/sans-600.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url(fonts/mono-500.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Mono";font-weight:600;font-display:swap;src:url(fonts/mono-600.woff2) format("woff2")}
+
+[hidden]{display:none!important}
 :root{--g:#0B5A3E;--bg:#F3F1EA;--tx:#1D231E;--mut:#5E675F;--bd:#D7D3C7;--ok:#2F7D4F;--pen:#B7791F;--man:#2D6CA8;--peca:#B3261E}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif;border-top:5px solid var(--g);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif;border-top:5px solid var(--g)}
 .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}.mu{color:var(--mut);font-size:12.5px}.pre{white-space:pre-wrap}.pt{margin-top:4px}.late{color:var(--peca);font-weight:600}
 header{position:relative;background:#fff;border-bottom:1px solid var(--bd);padding:10px 28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .logo img{height:40px;display:block}.vr{width:1px;height:28px;background:var(--bd)}.ttl{font-size:15px;font-weight:600;color:var(--g)}.sp{flex:1}
@@ -53,8 +54,13 @@ main{max-width:1240px;margin:0 auto;padding:0 28px 40px}
 .grid div span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
 .rbtn{border-color:var(--g);color:var(--g);font-weight:600}.empty{text-align:center;color:var(--mut);padding:36px}
 .lic{font-size:13px;font-weight:600;margin-top:2px}.vv{color:var(--peca)}.vp{color:var(--pen)}.vo{color:var(--ok)}
-.crow{display:grid;grid-template-columns:minmax(170px,1.5fr) repeat(8,minmax(64px,1fr));gap:10px;align-items:center;padding:10px 16px;border-top:1px solid #E4E0D5;font-size:13.5px;min-width:760px}
-.cth{background:#ECE9DF;border-top:0;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:600}.ctt{background:#F8F7F2;font-weight:600}
+.crow{display:grid;grid-template-columns:minmax(170px,1.5fr) repeat(8,minmax(84px,1fr));gap:10px;align-items:center;padding:10px 16px;border-top:1px solid #E4E0D5;font-size:13.5px;min-width:960px}
+.cth span{overflow-wrap:break-word;min-width:0;line-height:1.25;letter-spacing:.02em;font-size:10.5px}.cth{align-items:end;background:#ECE9DF;border-top:0;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:600}.ctt{background:#F8F7F2;font-weight:600}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:0 0 12px}.chart{background:#fff;border:1px solid var(--bd);padding:14px 16px;display:flex;gap:18px;align-items:center}.chart h4{margin:0 0 8px;font-size:13px;font-weight:600}.pie{width:112px;height:112px;border-radius:50%;flex:none;position:relative}.pc{position:absolute;inset:26px;background:#fff;border-radius:50%;display:grid;place-items:center}.pc b{font:600 18px "IBM Plex Mono",monospace}.leg{display:grid;gap:4px;flex:1;min-width:0}.leg div{display:flex;align-items:center;gap:7px;font-size:12.5px}.leg i{width:9px;height:9px;flex:none}.leg b{margin-left:auto}
+.pan{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin:0 0 12px}.pbox{background:#fff;border:1px solid var(--bd);padding:14px 16px;min-width:0}.pbox h4{margin:0 0 10px;font-size:13px;font-weight:600}
+.hb{display:grid;grid-template-columns:minmax(0,130px) 1fr 34px;gap:8px;align-items:center;font-size:12.5px;margin:6px 0}.hb>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb i{display:block;height:10px;background:var(--g)}.hb b{text-align:right;font-family:"IBM Plex Mono",monospace}
+.vcol{display:flex;align-items:flex-end;gap:10px;height:150px;border-bottom:1px solid var(--bd)}.vc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}.vc b{font:600 12.5px "IBM Plex Mono",monospace}.vc i{display:block;width:100%;max-width:36px;background:var(--g);min-height:2px}.vlab{display:flex;gap:10px;margin-top:6px}.vlab span{flex:1;text-align:center;font-size:12px;color:var(--mut)}
+.prow{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:10px;padding:7px 0;border-top:1px solid #E4E0D5;font-size:13px;align-items:baseline}.prow:first-of-type{border-top:0}
 .cbar{display:flex;height:6px;margin-top:6px;background:#ECE9DF}.cbar i{display:block;height:100%}#cmp{overflow-x:auto;background:#fff;border:1px solid var(--bd)}
 dialog{border:1px solid var(--bd);border-radius:4px;padding:0;width:min(660px,94vw);background:#fff;color:var(--tx);max-height:92vh}
 dialog::backdrop{background:rgba(7,59,42,.55)}
@@ -83,6 +89,7 @@ body:not(.ready) header,body:not(.ready) main{display:none}
  .seg button.on{background:var(--g);color:#fff;border-color:var(--g)}#addf{border:1px dashed var(--g)!important}
  .kpis{margin:12px 0;border-radius:8px}.kpi:first-child{display:none}.kpi:nth-child(2){border-left:0}.kpi{padding:10px 6px;text-align:center}.kpi b{font-size:22px}.kpi span{font-size:11px}
  .it{border-radius:8px;padding:14px}.rbtn{width:100%;height:44px;margin-top:10px;border:1.5px solid var(--g);border-radius:6px}
+ #pk{display:grid;grid-template-columns:repeat(3,1fr)}#pk .kpi{display:block!important;border-left:1px solid var(--bd)}#pk .kpi:nth-child(3n+1){border-left:0}#pk .kpi:nth-child(n+4){border-top:1px solid var(--bd)}
  .bar input{min-width:100%}form,form fieldset,.te{grid-template-columns:1fr}
 }
 </style>
@@ -105,7 +112,7 @@ body:not(.ready) header,body:not(.ready) main{display:none}
 </header>
 <main>
   <div class="seg" id="seg"><span id="segb" style="display:contents"></span><button id="addf">+ Adicionar frente</button></div>
-  <div class="tabs"><button class="on" id="t1" type="button"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Manutenção</button><button id="t2" type="button"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="5" width="14" height="14"/><path d="M9 9h6M9 13h6"/></svg>Cadastro técnico</button><button id="t3" type="button"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Histórico</button><button id="t4" type="button" hidden><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19V9M12 19V5M19 19v-7"/></svg>Comparativo</button></div>
+  <div class="tabs"><button class="on" id="t1" type="button"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Manutenção</button><button id="t2" type="button"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="5" width="14" height="14"/><path d="M9 9h6M9 13h6"/></svg>Cadastro técnico</button><button id="t3" type="button"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Histórico</button><button id="t5" type="button"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v8h8"/></svg>Painel</button><button id="t4" type="button" hidden><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19V9M12 19V5M19 19v-7"/></svg>Comparativo</button></div>
   <div id="v1">
   <div class="kpis" id="kpis"></div>
   <div class="bar">
@@ -125,8 +132,15 @@ body:not(.ready) header,body:not(.ready) main{display:none}
     <div class="bar"><input id="q3" placeholder="Buscar frota, OS, problema, solução, peça…"></div>
     <div class="list" id="list3"></div>
   </div>
+  <div id="v5" hidden>
+    <div class="sum" id="sum5"></div>
+    <div class="kpis" id="pk"></div>
+    <div class="charts" id="pch"></div>
+    <div class="pan" id="pgrid"></div>
+  </div>
   <div id="v4" hidden>
-    <div class="sum">Comparativo entre os polos. Atualiza sozinho. Visível só para administradores.</div>
+    <div class="sum">Comparativo entre os polos. Atualiza sozinho. Visível para administradores e gestores.</div>
+    <div class="charts" id="cmpch"></div>
     <div id="cmp"></div>
   </div>
 </main>
@@ -265,7 +279,16 @@ function cartao(d,l){
   if(d.obs)c.appendChild(el("div","tb mu pre","Obs.: "+d.obs));
   c.onclick=function(){openDlg(d)};l.appendChild(c);
 }
-function render(){
+function pie(t,items){
+  var tot=items.reduce(function(a,x){return a+x[1]},0),c=el("div","chart"),p=el("div","pie"),acc=0,st=[];
+  items.forEach(function(x){if(!x[1])return;var a=acc/tot*100;acc+=x[1];st.push(x[2]+" "+a+"% "+(acc/tot*100)+"%")});
+  p.style.background=tot?"conic-gradient("+st.join(",")+")":"#ECE9DF";var h=el("div","pc");h.appendChild(el("b",null,tot));p.appendChild(h);c.appendChild(p);
+  var r=el("div");r.style.flex="1";r.style.minWidth="0";r.appendChild(el("h4",null,t));var lg=el("div","leg");
+  items.forEach(function(x){var d=el("div"),i=el("i");i.style.background=x[2];d.appendChild(i);d.appendChild(el("span",null,x[0]));d.appendChild(el("b","mono",x[1]));lg.appendChild(d)});
+  r.appendChild(lg);c.appendChild(r);return c;
+}
+var SC={"Funcionando":"var(--ok)","Com pendência":"var(--pen)","Em manutenção":"var(--man)","Aguardando peça":"var(--peca)"},TC={"GNSS":"var(--g)","Solinftec":"var(--man)","Rádio":"var(--pen)","Outros":"var(--mut)"};
+function render(){if(tab==="p")renderP();
   var q=$("q").value.toLowerCase(),t=$("ft").value,s=$("fs").value||filt;
   var cnt={};ST.forEach(function(x){cnt[x]=0});dv().forEach(function(d){cnt[gst(d)]++});
   var k=$("kpis");k.textContent="";
@@ -429,7 +452,7 @@ function block(t,ma,mo,se,pa,ve){
   if(ve){var n=days(ve);x.appendChild(el("div","lic "+(n<0?"vv":n<=30?"vp":"vo"),"Licença: "+fd(ve)+" ("+(n<0?"vencida há "+(-n)+" d":n===0?"vence hoje":"vence em "+n+" d")+")"))}
   return x;
 }
-function render2(){
+function render2(){if(tab==="p")renderP();
   var q=$("q2").value.toLowerCase(),f=$("fl").value,v=0,p=0;
   d2().forEach(function(d){var s=lic(d);if(s.v)v++;if(s.p)p++});
   $("sum2").textContent=d2().length+" frota(s) cadastrada(s) · "+v+" com licença vencida · "+p+" vencem em até 30 dias";
@@ -460,7 +483,7 @@ $("c_del").onclick=function(){
   $("c_del").dataset.c="";$("c_del").textContent="Excluir";remove2(ed2.id);$("dlg2").close();
 };
 $("q2").oninput=render2;$("fl").onchange=render2;
-function setTab(t){tab=t;$("v4").hidden=t!=="k";$("t4").classList.toggle("on",t==="k");$("v1").hidden=t!=="m";$("v2").hidden=t!=="c";$("novo").hidden=t!=="m"||(P&&P.papel==="gestor");$("t1").classList.toggle("on",t==="m");$("t2").classList.toggle("on",t==="c");$("v3").hidden=t!=="h";$("t3").classList.toggle("on",t==="h")}
+function setTab(t){tab=t;$("v4").hidden=t!=="k";$("t4").classList.toggle("on",t==="k");$("v1").hidden=t!=="m";$("v2").hidden=t!=="c";$("novo").hidden=t!=="m"||(P&&P.papel==="gestor");$("t1").classList.toggle("on",t==="m");$("t2").classList.toggle("on",t==="c");$("v3").hidden=t!=="h";$("t3").classList.toggle("on",t==="h");$("v5").hidden=t!=="p";$("t5").classList.toggle("on",t==="p");if(t==="p")renderP()}
 $("t1").onclick=function(){setTab("m")};$("t2").onclick=function(){setTab("c")};$("t3").onclick=function(){setTab("h")};
 $("csv").onclick=exportXlsx;
 if(window.claude&&claude.use){claude.use("db").then(function(x){
@@ -487,7 +510,7 @@ $("r_save").onclick=function(){
   var it=Object.assign({},d);it.techs=d.techs.map(function(t,i){return i===res.ix?{tec:t.tec,status:"Funcionando",os:"",prob:"",falta:"",usadas:"",solic:"",dsol:""}:t});it.atualizado=new Date().toISOString();
   persist(it);$("dlg3").close();
 };
-function render3(){
+function render3(){if(tab==="p")renderP();
   var L=d3().slice().sort(function(a,b){return(b.dres||"").localeCompare(a.dres||"")||(b.registrado||"").localeCompare(a.registrado||"")});
   var q=$("q3").value.toLowerCase(),ds=[];
   L.forEach(function(h){if(h.dsol&&h.dres)ds.push(Math.round((new Date(h.dres+"T00:00:00Z")-new Date(h.dsol+"T00:00:00Z"))/864e5))});
@@ -537,6 +560,8 @@ dl={save:function(o){return new Promise(function(ok){
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
 
+
+
 /* ===== Nuvem (Firebase): login, aprovação por administrador, polos e sincronização offline ===== */
 var POLOS=[["teodoro","Teodoro Sampaio"],["brasilandia","Brasilândia"],["riobrilhante","Rio Brilhante"],["novaalvorada","Nova Alvorada do Sul"],["edeia","Edeia"]];
 var P=null,PL="teodoro",fs=null,au=null,unsub=[],unU=null,unAll=null,frs=[],entered=false,asked=false,usuarios=[];
@@ -569,12 +594,12 @@ function bind(){
   unsub.push(fs.collection("frentes").where("polo","==",PL).onSnapshot(function(snap){frs=snap.docs.map(function(s){return s.data().nome});buildSeg()},function(){}));
   buildSeg();
 }
-function ui(){$("polotag").textContent=poloNome();$("polotag").hidden=P.papel==="admin";$("polosel").hidden=P.papel!=="admin";$("usr").hidden=P.papel!=="admin";$("t4").hidden=P.papel!=="admin";document.body.classList.toggle("ro",P.papel==="gestor");if(P.papel!=="admin"&&tab==="k")setTab("m");$("novo").hidden=tab!=="m"||P.papel==="gestor"}
+function ui(){$("polotag").textContent=poloNome();var corp=P.papel==="admin"||P.papel==="gestor";$("polotag").hidden=corp;$("polosel").hidden=!corp;if(corp&&!$("polosel").options.length){POLOS.forEach(function(p){var o=el("option",null,p[1]);o.value=p[0];$("polosel").appendChild(o)})}$("polosel").value=PL;$("usr").hidden=P.papel!=="admin";$("t4").hidden=!corp;document.body.classList.toggle("ro",P.papel==="gestor");if(!corp&&tab==="k")setTab("m");$("novo").hidden=tab!=="m"||P.papel==="gestor"}
 function entrar(){
   entered=true;PL=P.polo||"teodoro";show("app");
-  if(P.papel==="admin"){
+  if(P.papel==="admin"||P.papel==="gestor"){
     var s=$("polosel");s.textContent="";POLOS.forEach(function(p){var o=el("option",null,p[1]);o.value=p[0];s.appendChild(o)});s.value=PL;
-    if(!unAll)unAll=fs.collection("usuarios").onSnapshot(function(snap){
+    if(P.papel==="admin"&&!unAll)unAll=fs.collection("usuarios").onSnapshot(function(snap){
       usuarios=snap.docs.map(function(d){var x=d.data();x.uid=d.id;return x});
       var n=usuarios.filter(function(u){return u.status==="pendente"}).length;$("usr").textContent="Usuários"+(n?" ("+n+" pendente"+(n>1?"s":"")+")":"");
       if($("dlgu").open)renderU()},function(){});
@@ -642,7 +667,7 @@ function iniciar(){
     if(!u){P=null;data=[];data2=[];data3=[];render();render2();render3();show("login");return}
     unU=fs.collection("usuarios").doc(u.uid).onSnapshot(function(s){
       P=Object.assign({uid:u.uid,email:u.email,polo:"teodoro",papel:"usuario",status:"pendente"},s.exists?s.data():{});
-      if(P.status==="aprovado"){if(!entered)entrar();else{ui();if(P.papel!=="admin"&&P.polo!==PL){PL=P.polo;bind();ui()}}}
+      if(P.status==="aprovado"){if(!entered)entrar();else{ui();if(P.papel!=="admin"&&P.papel!=="gestor"&&P.polo!==PL){PL=P.polo;bind();ui()}}}
       else{parar();entered=false;show(P.status==="bloqueado"?"blocked":"pending")}
     },function(e){erro(e)});
   });
@@ -651,13 +676,13 @@ function iniciar(){
 var cmpD={frota:[],cadastro:[],historico:[]},cmpU=[];
 function loadCmp(){
   if(cmpU.length||!fs)return;
-  ["frota","cadastro","historico"].forEach(function(n){cmpU.push(fs.collection(n).onSnapshot(function(s){cmpD[n]=s.docs.map(function(d){return d.data()});renderCmp()},function(){}))});
+  ["frota","cadastro","historico"].forEach(function(n){cmpU.push(fs.collection(n).onSnapshot(function(s){cmpD[n]=s.docs.map(function(d){return d.data()});renderCmp();if(tab==="p")renderP()},function(){}))});
   renderCmp();
 }
 function renderCmp(){
   var l=$("cmp");l.textContent="";
   var hr=el("div","crow cth");["Polo","Equipamentos","Funcionando","Com pendência","Em manutenção","Aguardando peça","Peça há +7 dias","Licenças vencidas","Resolvidas"].forEach(function(h){hr.appendChild(el("span",null,h))});l.appendChild(hr);
-  var T=[0,0,0,0,0,0,0,0];
+  var T=[0,0,0,0,0,0,0,0],PP=[],PC=["var(--g)","var(--man)","var(--pen)","var(--peca)","var(--mut)"];
   POLOS.forEach(function(p){
     var E=cmpD.frota.filter(function(d){return d.polo===p[0]}).map(function(d){return norm(Object.assign({},d))}),n=[E.length,0,0,0,0,0,0,0];
     E.forEach(function(d){n[1+ST.indexOf(gst(d))]++;d.techs.forEach(function(x){if(x.status==="Aguardando peça"&&x.dsol&&-days(x.dsol)>7)n[5]++})});
@@ -666,13 +691,65 @@ function renderCmp(){
     var r=el("div","crow"),c0=el("span");c0.appendChild(el("b",null,p[1]));var bar=el("div","cbar");
     [["var(--ok)",n[1]],["var(--pen)",n[2]],["var(--man)",n[3]],["var(--peca)",n[4]]].forEach(function(x){if(n[0]&&x[1]){var i=el("i");i.style.width=(x[1]/n[0]*100)+"%";i.style.background=x[0];bar.appendChild(i)}});
     c0.appendChild(bar);r.appendChild(c0);
-    n.forEach(function(v,i){r.appendChild(el("span","mono"+(i>=5&&v?" late":""),v));T[i]+=v});l.appendChild(r);
+    n.forEach(function(v,i){r.appendChild(el("span","mono"+(i>=5&&v?" late":""),v));T[i]+=v});PP.push([p[1],n[2]+n[3]+n[4],PC[PP.length]]);l.appendChild(r);
   });
+  var cc=$("cmpch");cc.textContent="";cc.appendChild(pie("Status em todos os polos",ST.map(function(x,i){return[x,T[i+1],SC[x]]})));cc.appendChild(pie("Equipamentos com problema por polo",PP));
   var tr=el("div","crow ctt");tr.appendChild(el("b",null,"Total"));T.forEach(function(v){tr.appendChild(el("span","mono",v))});l.appendChild(tr);
 }
 function lock(id){var f=!!P&&P.papel==="gestor";$(id).querySelectorAll("input,select,textarea").forEach(function(e){e.disabled=f})}
-$("hm").onclick=function(){document.body.classList.toggle("hopen")};
+function menu(o){document.body.classList.toggle("hopen",o);var h=$("hm"),a=$("hact");h.textContent=o?"Fechar":"Menu";h.setAttribute("aria-expanded",o?"true":"false");
+  if(o){a.style.top=(h.offsetTop+h.offsetHeight+4)+"px";a.style.right=Math.max(6,h.offsetParent.clientWidth-h.offsetLeft-h.offsetWidth)+"px"}}
+$("hm").onclick=function(e){e.stopPropagation();menu(!document.body.classList.contains("hopen"))};
+document.addEventListener("click",function(e){if(!document.body.classList.contains("hopen"))return;var a=$("hact");if(!a.contains(e.target)||e.target.closest("button"))menu(false)},true);
 $("t4").onclick=function(){setTab("k");loadCmp()};
+$("t5").onclick=function(){setTab("p")};
+/* ---- Painel: gráficos ao vivo, também offline ---- */
+var MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+function pbox(t){var b=el("div","pbox");b.appendChild(el("h4",null,t));return b}
+function hbars(b,items){var mx=Math.max.apply(null,items.map(function(x){return x[1]}).concat([1]));
+  if(!items.length){b.appendChild(el("div","mu","Nada para mostrar."));return}
+  items.forEach(function(x){var r=el("div","hb");r.appendChild(el("span",null,x[0]));var w=el("span"),i=el("i");i.style.width=(x[1]/mx*100)+"%";if(x[2])i.style.background=x[2];w.appendChild(i);r.appendChild(w);r.appendChild(el("b",null,x[1]));b.appendChild(r)})}
+function renderP(){
+  var corp=corpView()&&fs;if(corp)loadCmp();
+  var D=corp?cmpD:{frota:dv(),cadastro:d2(),historico:d3()};
+  var E=(D.frota||[]).map(function(d){return norm(Object.assign({},d))}),H=D.historico||[],Cd=D.cadastro||[];
+  var cnt={},pt={},pend=[];ST.forEach(function(x){cnt[x]=0});TECS.forEach(function(x){pt[x]=0});
+  E.forEach(function(d){cnt[gst(d)]++;d.techs.forEach(function(x){if(x.status!=="Funcionando"){pt[TECS.indexOf(x.tec)>-1?x.tec:"Outros"]++;pend.push({d:d,x:x,n:dias(x)})}})});
+  var p7=pend.filter(function(o){return o.x.status==="Aguardando peça"&&o.n>7}).length,lv=0,lics=[];
+  Cd.forEach(function(c){[["a_venc","Antena"],["r_venc","Rádio"]].forEach(function(k){if(!c[k[0]])return;var n=days(c[k[0]]);if(n<0)lv++;if(n<=60)lics.push({c:c,k:k[1],v:c[k[0]],n:n})})});
+  var r30=H.filter(function(h){return h.dres&&days(h.dres)>=-30}).length,ds=[];
+  H.forEach(function(h){if(h.dsol&&h.dres)ds.push(Math.round((new Date(h.dres+"T00:00:00Z")-new Date(h.dsol+"T00:00:00Z"))/864e5))});
+  $("sum5").textContent=(corp?"Todos os polos":poloNome()+(fr?" · "+fr:""))+" · atualiza sozinho, também sem internet.";
+  var k=$("pk");k.textContent="";
+  [[(E.length?Math.round(cnt["Funcionando"]/E.length*100):0)+"%","Frota funcionando","k-Funcionando"],[pend.length,"Pendências abertas","k-Pendência"],[p7,"Peça há +7 dias","k-Peça"],[lv,"Licenças vencidas","k-Peça"],[r30,"Resolvidas em 30 dias","k-Funcionando"],[ds.length?Math.round(ds.reduce(function(a,b){return a+b},0)/ds.length)+" d":"—","Média para resolver",""]].forEach(function(x){var b=el("div","kpi "+x[2]);b.appendChild(el("b",null,x[0]));b.appendChild(el("span",null,x[1]));k.appendChild(b)});
+  var ch=$("pch");ch.textContent="";
+  ch.appendChild(pie("Status dos equipamentos",ST.map(function(x){return[x,cnt[x],SC[x]]})));
+  ch.appendChild(pie("Pendências abertas por tecnologia",TECS.map(function(x){return[x,pt[x],TC[x]]})));
+  var g=$("pgrid");g.textContent="";
+  var bm=pbox("Pendências resolvidas por mês"),now=new Date(),ms=[];
+  for(var i=5;i>=0;i--){var d=new Date(now.getFullYear(),now.getMonth()-i,1);ms.push([d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2),MES[d.getMonth()],0])}
+  H.forEach(function(h){ms.forEach(function(m){if((h.dres||"").slice(0,7)===m[0])m[2]++})});
+  var mx=Math.max.apply(null,ms.map(function(m){return m[2]}).concat([1])),vc=el("div","vcol"),vl=el("div","vlab");
+  ms.forEach(function(m){var c=el("div","vc");c.appendChild(el("b",null,m[2]));var b=el("i");b.style.height=Math.round(m[2]/mx*110)+"px";c.appendChild(b);vc.appendChild(c);vl.appendChild(el("span",null,m[1]))});
+  bm.appendChild(vc);bm.appendChild(vl);g.appendChild(bm);
+  var bp;
+  if(corp){bp=pbox("Equipamentos com problema por polo");hbars(bp,POLOS.map(function(p){return[p[1],E.filter(function(d){return d.polo===p[0]&&gst(d)!=="Funcionando"}).length]}))}
+  else{bp=pbox("Pendências abertas por frente");var pf={};pend.forEach(function(o){var f=o.d.frente||"Sem frente";pf[f]=(pf[f]||0)+1});hbars(bp,Object.keys(pf).sort(function(a,b){return a.localeCompare(b,undefined,{numeric:true})}).map(function(f){return[f,pf[f],"var(--pen)"]}))}
+  g.appendChild(bp);
+  var bw=pbox("Peças aguardando há mais tempo"),aw=pend.filter(function(o){return o.x.status==="Aguardando peça"&&o.n!==null}).sort(function(a,b){return b.n-a.n}).slice(0,6);
+  if(!aw.length)bw.appendChild(el("div","mu","Nenhuma peça aguardando."));
+  aw.forEach(function(o){var r=el("div","prow");r.appendChild(el("span","mono",o.d.frota));var m=el("span");m.appendChild(el("div",null,(o.x.solic||o.x.falta||"Peça").split("\n")[0]));m.appendChild(el("div","mu",o.x.tec+(corp?" · "+(POLOS.filter(function(p){return p[0]===o.d.polo})[0]||["",""])[1]:"")));r.appendChild(m);r.appendChild(el("span","mono"+(o.n>7?" late":""),o.n+" d"));bw.appendChild(r)});
+  g.appendChild(bw);
+  var bl=pbox("Licenças vencidas e a vencer em 60 dias");lics.sort(function(a,b){return a.n-b.n});
+  if(!lics.length)bl.appendChild(el("div","mu","Nenhuma licença vencendo."));
+  lics.slice(0,6).forEach(function(o){var r=el("div","prow");r.appendChild(el("span","mono",o.c.frota));var m=el("span");m.appendChild(el("div",null,o.k));m.appendChild(el("div","mu",fd(o.v)));r.appendChild(m);r.appendChild(el("span","lic "+(o.n<0?"vv":o.n<=30?"vp":"vo"),o.n<0?"vencida":o.n===0?"hoje":o.n+" d"));bl.appendChild(r)});
+  g.appendChild(bl);
+}
+
+
+/* ---- Base para Power BI: tabelas planas, uma linha por registro ---- */
+function corpView(){return !!P&&(P.papel==="admin"||P.papel==="gestor")}
+
 
 
 render();iniciar();
