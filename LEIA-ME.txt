@@ -1,0 +1,19 @@
+ACP Agro - Manutenção Geotecnologia (app com login, polos e sincronização offline)
+
+ARQUIVOS: envie TODOS os arquivos desta pasta (exceto este LEIA-ME e o firestore.rules, se quiser) para o GitHub Pages.
+
+CONFIGURAR O FIREBASE (uma vez)
+1. console.firebase.google.com > Adicionar projeto (ex.: acp-manutencao). Pode desativar o Google Analytics.
+2. Build > Authentication > Começar > "E-mail/senha" > Ativar.
+3. Build > Firestore Database > Criar banco de dados > região southamerica-east1 (São Paulo) > modo de produção.
+4. Firestore > aba Regras > apague o conteúdo, cole o arquivo firestore.rules e clique em Publicar.
+5. Configurações do projeto (engrenagem) > Seus apps > ícone </> (Web) > registre o app > copie o bloco firebaseConfig.
+6. Abra firebase-config.js, cole os valores no lugar dos de exemplo e salve. Envie para o GitHub.
+7. Authentication > Configurações > Domínios autorizados > adicione SEU-USUARIO.github.io
+
+PRIMEIRO ADMINISTRADOR
+1. Abra o app, "Criar conta" e cadastre-se (você ficará "pendente").
+2. No Firebase: Firestore Database > coleção "usuarios" > abra o seu documento > altere status para "aprovado" e papel para "admin".
+3. Reabra o app: o botão "Usuários" aparece. Daí em diante, aprove as demais contas por ele.
+
+ATUALIZAR O APP DEPOIS: substitua os arquivos no GitHub. Se o app não mudar, aumente o número em sw.js (var V="acp-v2" -> "acp-v3").

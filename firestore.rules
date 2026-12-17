@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function logado() { return request.auth != null; }
+    function perfil() { return get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data; }
+    function aprovado() {
+      return logado()
+        && exists(/databases/$(database)/documents/usuarios/$(request.auth.uid))
+        && perfil().status == 'aprovado';
+    }
+    function admin() { return aprovado() && perfil().papel == 'admin'; }
+    function doPolo(p) { return admin() || (aprovado() && perfil().polo == p); }
+
+    // Contas: qualquer pessoa cria a própria conta como "pendente"; só admin aprova, bloqueia ou muda papel/polo.
+    match /usuarios/{uid} {
+      allow get: if logado() && (request.auth.uid == uid || admin());
+      allow list: if admin();
+      allow create: if logado() && request.auth.uid == uid
+                    && request.resource.data.status == 'pendente'
+                    && request.resource.data.papel == 'usuario';
+      allow update, delete: if admin();
+    }
+
+    // Dados: usuário aprovado só acessa o próprio polo; admin acessa todos.
+    match /frentes/{id} {
+      allow read: if doPolo(resource.data.polo);
+      allow create: if doPolo(request.resource.data.polo);
+      allow update: if doPolo(resource.data.polo) && doPolo(request.resource.data.polo);
+      allow delete: if admin();
+    }
+    match /frota/{id} {
+      allow read, delete: if doPolo(resource.data.polo);
+      allow create: if doPolo(request.resource.data.polo);
+      allow update: if doPolo(resource.data.polo) && doPolo(request.resource.data.polo);
+    }
+    match /cadastro/{id} {
+      allow read, delete: if doPolo(resource.data.polo);
+      allow create: if doPolo(request.resource.data.polo);
+      allow update: if doPolo(resource.data.polo) && doPolo(request.resource.data.polo);
+    }
+    match /historico/{id} {
+      allow read, delete: if doPolo(resource.data.polo);
+      allow create: if doPolo(request.resource.data.polo);
+      allow update: if doPolo(resource.data.polo) && doPolo(request.resource.data.polo);
+    }
+  }
+}
